@@ -1,0 +1,49 @@
+provider: uncensoredlabs
+label:
+  en_US: UncensoredLabs
+  zh_Hans: UncensoredLabs
+description:
+  en_US: 'Zero Data Retention OpenAI-compatible inference for UncensoredLabs abliterated and standard open-weight chat models with tool calling, vision, and configurable reasoning effort.'
+  zh_Hans: 'UncensoredLabs 零数据留存 OpenAI 兼容推理接口，支持工具调用、视觉输入和可配置推理强度的开放权重对话模型。'
+icon_small:
+  en_US: icon.svg
+icon_small_dark:
+  en_US: icon-dark.svg
+icon_large:
+  en_US: icon.svg
+icon_large_dark:
+  en_US: icon-dark.svg
+background: '#F0EFEB'
+help:
+  title:
+    en_US: Get your UncensoredLabs API key
+    zh_Hans: 获取 UncensoredLabs API 密钥
+  url:
+    en_US: https://uncensoredlabs.dev
+    zh_Hans: https://uncensoredlabs.dev
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+        zh_Hans: API 密钥
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your UncensoredLabs API key
+        zh_Hans: 输入您的 UncensoredLabs API 密钥
+      url: https://uncensoredlabs.dev
+models:
+  llm:
+    position: models/llm/_position.yaml
+    predefined:
+      - models/llm/*.yaml
+extra:
+  python:
+    provider_source: provider/uncensoredlabs.py
+    model_sources:
+      - models/llm/llm.py

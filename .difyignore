@@ -1,0 +1,46 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Unit test / coverage / lint caches
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environments & secrets
+.env
+.env.*
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / OS / Git files
+.idea/
+.vscode/
+.git/
+.gitignore
+.github/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Packaged artifacts
+*.difypkg
+
+# Development-only files (excluded from runtime package)
+tests/
+LICENSE
