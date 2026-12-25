@@ -6,7 +6,7 @@ from typing import Any
 
 API_BASE_URL = "https://uncensoredlabs.dev/v1"
 MODELS_ENDPOINT = "https://uncensoredlabs.dev/v1/models"
-PLUGIN_VERSION = "0.1.0"
+PLUGIN_VERSION = "0.1.1"
 USER_AGENT = f"dify-uncensoredlabs-plugin/{PLUGIN_VERSION}"
 VALIDATION_TIMEOUT_SECONDS = 15
 
@@ -16,6 +16,7 @@ MODEL_REASONING_EFFORTS: dict[str, tuple[str, ...]] = {
     "mistral-5-nano-abliterated": ("low", "high", "max"),
     "deepseek-v4.1-flash-1214-abliterated": ("none", "low", "high", "max"),
     "deepseek-v4.1-flash-1214": ("none", "low", "high", "max"),
+    "glm-5.4-abliterated": ("low", "high", "max"),
     "glm-5.3-flash-abliterated": ("low", "high", "max"),
     "glm-5.3-abliterated": ("low", "high", "max"),
     "kimi-k3.1-pro-abliterated": ("low", "high", "max"),
@@ -56,7 +57,8 @@ def normalize_model_parameters(
 
     if isinstance(effort, str):
         normalized = effort.strip().lower()
-        allowed = MODEL_REASONING_EFFORTS.get(model)
+        base_model = model.removesuffix(":free")
+        allowed = MODEL_REASONING_EFFORTS.get(base_model)
         if allowed is not None and normalized not in allowed:
             params.pop("reasoning_effort", None)
         else:

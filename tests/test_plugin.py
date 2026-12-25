@@ -37,7 +37,7 @@ def test_manifest_metadata_and_assets() -> None:
     assert manifest["author"] == "uncensoredlabs"
     assert manifest["name"] == "uncensoredlabs"
     assert manifest["type"] == "plugin"
-    assert manifest["version"] == "0.1.0"
+    assert manifest["version"] == "0.1.1"
     assert manifest["privacy"] == "PRIVACY.md"
     assert manifest["contact"] == "support@uncensoredlabs.dev"
     assert manifest["network"]["domains"] == ["uncensoredlabs.dev"]
@@ -56,7 +56,7 @@ def test_provider_yaml_and_model_positions_match() -> None:
 
     positions = _load_yaml(MODELS_DIR / "_position.yaml")
     assert isinstance(positions, list)
-    assert len(positions) == 9
+    assert len(positions) == 10
     assert positions[:2] == [
         "qwen4-35b-a3b-abliterated",
         "mistral-5-nano-abliterated",
@@ -117,6 +117,14 @@ def test_normalize_model_parameters_reasoning_effort() -> None:
         "mistral-5-nano-abliterated",
         {"reasoning_effort": "none", "temperature": 0.7},
     ) == {"temperature": 0.7}
+
+    assert (
+        normalize_model_parameters(
+            "glm-5.4-abliterated",
+            {"reasoning_effort": "none", "temperature": 0.6},
+        )
+        == {"temperature": 0.6}
+    )
 
     assert (
         normalize_model_parameters(

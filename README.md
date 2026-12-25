@@ -31,8 +31,8 @@ UncensoredLabs provides an OpenAI-compatible inference API at `https://uncensore
 After configuring your API key, select any UncensoredLabs model in a Dify Chatbot, Agent, Chatflow, or Workflow LLM node:
 
 - **Free-tier starter models:** `qwen4-35b-a3b-abliterated` and `mistral-5-nano-abliterated` are listed first in the model picker and include limited-time free-tier access for verified email accounts (up to 10 RPM, 2 concurrent requests, 262,144 context tokens, and 32,768 output tokens on the free tier).
-- **Agent & tool workflows:** All 9 predefined models support single, multi, and streaming tool calls (`tool-call`, `multi-tool-call`, `stream-tool-call`).
-- **Vision workflows:** 8 of 9 models support image inputs (`vision`); `glm-5.3-abliterated` is text-and-tools only.
+- **Agent & tool workflows:** All 10 predefined models support single, multi, and streaming tool calls (`tool-call`, `multi-tool-call`, `stream-tool-call`).
+- **Vision workflows:** 9 of 10 models support image inputs (`vision`); `glm-5.3-abliterated` is text-and-tools only.
 - **Reasoning effort:** Configure the optional `reasoning_effort` parameter per node to control reasoning depth (`none`, `low`, `high`, or `max`, depending on model support).
 
 ## Predefined Models
@@ -45,6 +45,7 @@ Catalog metadata and list pricing (USD per 1M tokens) reflect the live `GET http
 | `mistral-5-nano-abliterated` | Mistral 5 Nano Abliterated (Free Tier) | 1,048,576 | 131,072 | Yes | Yes | `low`, `high`, `max` | $0.06 | $0.24 |
 | `deepseek-v4.1-flash-1214-abliterated` | DeepSeek V4.1 Flash 1214 Abliterated | 1,048,576 | 131,072 | Yes | Yes | `none`, `low`, `high`, `max` | $0.12 | $0.45 |
 | `deepseek-v4.1-flash-1214` | DeepSeek V4.1 Flash 1214 | 1,048,576 | 131,072 | Yes | Yes | `none`, `low`, `high`, `max` | $0.04 | $0.12 |
+| `glm-5.4-abliterated` | GLM-5.4 Abliterated | 1,048,576 | 131,072 | Yes | Yes | `low`, `high`, `max` | $1.20 | $2.20 |
 | `glm-5.3-flash-abliterated` | GLM-5.3 Flash Abliterated | 1,048,576 | 131,072 | Yes | Yes | `low`, `high`, `max` | $0.12 | $0.50 |
 | `glm-5.3-abliterated` | GLM-5.3 Abliterated | 1,048,576 | 131,072 | Yes | No | `low`, `high`, `max` | $1.00 | $2.00 |
 | `kimi-k3.1-pro-abliterated` | Kimi K3.1 Pro Abliterated | 1,048,576 | 131,072 | Yes | Yes | `low`, `high`, `max` | $1.50 | $3.00 |
